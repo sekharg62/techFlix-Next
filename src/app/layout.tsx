@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { ThemeContextProvider } from "@/context/ThemeContext";
@@ -14,6 +14,8 @@ import { getCategories } from "@/lib/data";
 // One font family for the whole storefront: Inter (variable font, every weight 100–900).
 /** Google Tag Manager container. */
 const GTM_ID = "GTM-PQ3P6RF6";
+/** Google Analytics 4 measurement ID (loaded directly via gtag.js). */
+const GA_MEASUREMENT_ID = "G-LTFFJPRTWJ";
 
 const bodyFont = Inter({
   variable: "--font-body",
@@ -51,6 +53,7 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${bodyFont.variable} ${bengaliFont.variable} h-full antialiased`}>
       <GoogleTagManager gtmId={GTM_ID} />
+      <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
       <body className="min-h-full flex flex-col transition-colors duration-300">
         <NextThemesProvider
           attribute="class"
