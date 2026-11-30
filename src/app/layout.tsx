@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { ThemeContextProvider } from "@/context/ThemeContext";
@@ -11,6 +12,9 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getCategories } from "@/lib/data";
 
 // One font family for the whole storefront: Inter (variable font, every weight 100–900).
+/** Google Tag Manager container. */
+const GTM_ID = "GTM-PQ3P6RF6";
+
 const bodyFont = Inter({
   variable: "--font-body",
   subsets: ["latin"],
@@ -46,6 +50,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning className={`${bodyFont.variable} ${bengaliFont.variable} h-full antialiased`}>
+      <GoogleTagManager gtmId={GTM_ID} />
       <body className="min-h-full flex flex-col transition-colors duration-300">
         <NextThemesProvider
           attribute="class"
